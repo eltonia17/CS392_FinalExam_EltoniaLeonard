@@ -1,0 +1,49 @@
+@page
+@model CS392Final.Pages.Test_esl.IndexModel
+
+@{
+    ViewData["Title"] = "Permits";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Permits</h2>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="Create" class="btn btn-primary">Create New</a>
+    }
+</div>
+
+@if (Model.Test_esl.Any())
+{
+    <div class="d-grid gap-3">
+        @foreach (var item in Model.Test_esl)
+        {
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p class="mb-2"><strong>License Plate:</strong> @item.LicensePlate</p>
+                    <p class="mb-1"><strong>Owner:</strong> @item.OwnerName</p>
+                    <p class="mb-1"><strong>Vehicle:</strong> @item.VehicleMake</p>
+                    <p class="mb-1"><strong>Permit Type:</strong> @item.PermitType</p>
+                    <p class="mb-1"><strong>Zone:</strong> @item.ZoneNumber</p>
+                    <p class="mb-3"><strong>Days Valid:</strong> @item.DaysValid</p>
+                    <div>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a>
+                            <text> | </text>
+                        }
+                        <a asp-page="./Details" asp-route-id="@item.Id">Details</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <text> | </text><a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">No permits added yet.</p>
+}

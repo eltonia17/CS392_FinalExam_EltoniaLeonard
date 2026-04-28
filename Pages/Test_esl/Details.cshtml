@@ -1,0 +1,59 @@
+@page
+@model CS392Final.Pages.Test_esl.DetailsModel
+
+@{
+    ViewData["Title"] = "Permit Details";
+}
+
+<h2 class="mb-3">Permit Details</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Test_esl.LicensePlate)
+            </dt>
+            <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Test_esl.LicensePlate)
+            </dd>
+            <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Test_esl.OwnerName)
+            </dt>
+            <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Test_esl.OwnerName)
+            </dd>
+            <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Test_esl.VehicleMake)
+            </dt>
+            <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Test_esl.VehicleMake)
+            </dd>
+            <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Test_esl.PermitType)
+            </dt>
+            <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Test_esl.PermitType)
+            </dd>
+            <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Test_esl.ZoneNumber)
+            </dt>
+            <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Test_esl.ZoneNumber)
+            </dd>
+            <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Test_esl.DaysValid)
+            </dt>
+            <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Test_esl.DaysValid)
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3 d-flex gap-2">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="./Edit" asp-route-id="@Model.Test_esl.Id" class="btn btn-primary">Edit</a>
+    }
+    <a asp-page="./Index" class="btn btn-outline-secondary">Back to List</a>
+</div>

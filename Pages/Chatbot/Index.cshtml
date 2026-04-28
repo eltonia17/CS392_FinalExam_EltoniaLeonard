@@ -1,0 +1,52 @@
+@page
+@model CS392Midterm.Pages.Chatbot.IndexModel
+@{
+    ViewData["Title"] = "Chatbot";
+}
+
+<h2 style="font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; letter-spacing: 1px; margin-bottom: 0.5rem; color: #14532d; text-align: center;">Bobby's Marketplace AI Assistant</h2>
+
+<div style="max-width: 900px; background: #fff; padding: 3rem 3rem 2.5rem 3rem; margin: 0 auto 2rem auto; display: block;">
+    @if (!string.IsNullOrEmpty(Model.Answer) || !string.IsNullOrEmpty(Model.Question))
+    {
+        <div style="display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem;">
+            @if (!string.IsNullOrEmpty(Model.Question))
+            {
+                <div style="align-self: flex-end; background: #e6f0fa; color: #222; border-radius: 1.2rem 1.2rem 0.2rem 1.2rem; padding: 0.7rem 1.1rem; max-width: 60%; font-size: 1.08rem;">
+                    <span class="fw-bold" style="color: #2563eb;">User:</span> @Model.Question
+                </div>
+            }
+            @if (!string.IsNullOrEmpty(Model.Answer))
+            {
+                <div style="align-self: flex-start; background: #f2f8f2; color: #222; border-radius: 1.2rem 1.2rem 1.2rem 0.2rem; padding: 0.7rem 1.1rem; max-width: 60%; font-size: 1.08rem;">
+                    <span class="fw-bold" style="color: #15803d;">Bobby's Assistant:</span>
+                    @if (Model.Answer.Contains("* "))
+                    {
+                        var lines = Model.Answer.Split("* ");
+                        <span>@lines[0]</span>
+                        <ul style="margin-bottom:0;">
+                        @foreach (var line in lines.Skip(1))
+                        {
+                            if (!string.IsNullOrWhiteSpace(line))
+                            {
+                                <li>@line.Trim()</li>
+                            }
+                        }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>@Model.Answer</span>
+                    }
+                </div>
+            }
+        </div>
+    }
+    <form method="post">
+        <div class="mb-3">
+            <label for="question" class="form-label" style="font-size: 1.1rem; font-weight: 500;">Ask a question:</label>
+            <input asp-for="Question" class="form-control" id="question" style="font-size: 1.1rem; border-radius: 0.7rem;" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary px-4 py-2" style="font-size: 1.1rem; border-radius: 0.7rem;">Ask</button>
+    </form>
+</div>

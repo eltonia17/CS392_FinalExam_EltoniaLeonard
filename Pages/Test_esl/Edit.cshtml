@@ -1,0 +1,56 @@
+@page
+@model CS392Final.Pages.Test_esl.EditModel
+
+@{
+    ViewData["Title"] = "Edit Permit";
+}
+
+<h2 class="mb-3">Edit Permit</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Test_esl.Id" />
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label asp-for="Test_esl.LicensePlate" class="control-label"></label>
+                <input asp-for="Test_esl.LicensePlate" class="form-control" aria-required="true" />
+                <span asp-validation-for="Test_esl.LicensePlate" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Test_esl.OwnerName" class="control-label"></label>
+                <input asp-for="Test_esl.OwnerName" class="form-control" />
+                <span asp-validation-for="Test_esl.OwnerName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Test_esl.VehicleMake" class="control-label"></label>
+                <input asp-for="Test_esl.VehicleMake" class="form-control" />
+                <span asp-validation-for="Test_esl.VehicleMake" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Test_esl.PermitType" class="control-label"></label>
+                <input asp-for="Test_esl.PermitType" class="form-control" />
+                <span asp-validation-for="Test_esl.PermitType" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Test_esl.ZoneNumber" class="control-label"></label>
+                <input asp-for="Test_esl.ZoneNumber" class="form-control" />
+                <span asp-validation-for="Test_esl.ZoneNumber" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Test_esl.DaysValid" class="control-label"></label>
+                <input asp-for="Test_esl.DaysValid" class="form-control" />
+                <span asp-validation-for="Test_esl.DaysValid" class="text-danger"></span>
+            </div>
+            <div class="d-flex gap-2">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

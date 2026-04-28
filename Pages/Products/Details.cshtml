@@ -1,0 +1,46 @@
+@page
+@model CS392Midterm.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h2>Product Details</h2>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <div class="card-body">
+        <h4 class="card-title mb-4">Product</h4>
+        <table class="table table-borderless mb-4">
+            <tbody>
+                <tr><th>Product ID</th><td>@Model.Product.ProductId</td></tr>
+                <tr><th>SKU</th><td>@Model.Product.Sku</td></tr>
+                <tr><th>Name</th><td>@Model.Product.Name</td></tr>
+                <tr><th>Price</th><td>@Model.Product.Price</td></tr>
+                <tr><th>Category</th><td>@Model.Product.Category</td></tr>
+                <tr><th>In Stock</th><td>@(Model.Product.InStock ? "Yes" : "No")</td></tr>
+                <tr><th>Quantity</th><td>@Model.Product.Quantity</td></tr>
+                <tr><th>Tags</th><td>@(Model.Product.Tags != null ? string.Join(", ", Model.Product.Tags) : "")</td></tr>
+            </tbody>
+        </table>
+        <div class="mb-3">
+            <strong>Specifications:</strong>
+            <ul class="mb-0" style="list-style:none; padding-left:0;">
+                <li><b>Brand:</b> @Model.Product.Specifications?.Brand</li>
+                <li><b>Size:</b> @Model.Product.Specifications?.Size</li>
+                <li><b>Unit:</b> @Model.Product.Specifications?.Unit</li>
+                <li><b>Origin:</b> @Model.Product.Specifications?.Origin</li>
+            </ul>
+        </div>
+        <div class="mb-3">
+            <strong>Supplier:</strong>
+            <ul class="mb-0" style="list-style:none; padding-left:0;">
+                <li><b>Supplier ID:</b> @Model.Product.Supplier?.SupplierId</li>
+                <li><b>Name:</b> @Model.Product.Supplier?.Name</li>
+                <li><b>Contact Email:</b> @Model.Product.Supplier?.ContactEmail</li>
+                <li><b>Delivery Days:</b> @Model.Product.Supplier?.DeliveryDays</li>
+            </ul>
+        </div>
+    </div>
+</div>
+    <a asp-page="Edit" asp-route-id="@Model.Product.Id" class="btn btn-primary">Edit</a>
+    <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+</div>

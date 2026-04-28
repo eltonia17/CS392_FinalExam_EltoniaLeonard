@@ -1,0 +1,37 @@
+@page
+@model CS392Midterm.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New Product</a>
+</p>
+<table class="table table-hover align-middle" style="min-width: 800px;">
+    <thead class="table-light">
+        <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>SKU</th>
+            <th>Price</th>
+            <th style="width: 200px;"></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Products)
+    {
+        <tr>
+            <td class="fw-semibold">@item.ProductId</td>
+            <td>@item.Name</td>
+            <td>@item.Sku</td>
+            <td>$@item.Price</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="Delete" asp-route-id="@item.Id" class="text-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

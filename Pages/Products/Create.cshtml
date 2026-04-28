@@ -1,0 +1,100 @@
+@page
+@model CS392Midterm.Pages.Products.CreateModel
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<h2>Create Product</h2>
+
+<form method="post">
+    <div class="card" style="max-width: 650px; margin: 0 auto;">
+        <div class="card-body">
+            <h5 class="mb-3">Basic Info</h5>
+            <div class="row mb-2">
+                <div class="col-md-6 mb-2">
+                    <label for="Product_ProductId">Product ID</label>
+                    <input asp-for="Product.ProductId" class="form-control" id="Product_ProductId" />
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label for="Product_Sku">SKU</label>
+                    <input asp-for="Product.Sku" class="form-control" id="Product_Sku" />
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-md-6 mb-2">
+                    <label for="Product_Name">Name</label>
+                    <input asp-for="Product.Name" class="form-control" id="Product_Name" />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label for="Product_Price">Price</label>
+                    <input asp-for="Product.Price" class="form-control" type="number" step="0.01" id="Product_Price" />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label for="Product_Category">Category</label>
+                    <input asp-for="Product.Category" class="form-control" id="Product_Category" />
+                </div>
+            </div>
+            <div class="row mb-2 align-items-end">
+                <div class="col-md-3 mb-2 d-flex align-items-center" style="height: 48px;">
+                    <input asp-for="Product.InStock" class="form-check-input me-2" type="checkbox" id="Product_InStock" style="width:1.3em; height:1.3em;" />
+                    <label class="form-check-label mb-0" for="Product_InStock" style="font-size:1.1em;">In Stock</label>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label for="Product_Quantity">Quantity</label>
+                    <input asp-for="Product.Quantity" class="form-control" type="number" id="Product_Quantity" />
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label for="TagsInput">Tags</label>
+                    <input asp-for="TagsInput" class="form-control" placeholder="Comma separated tags" id="TagsInput" />
+                </div>
+            </div>
+            <hr />
+            <h5 class="mb-3">Specifications</h5>
+            <div class="row mb-2">
+                <div class="col-md-3 mb-2">
+                    <label for="Product_Specifications_Brand">Brand</label>
+                    <input asp-for="Product.Specifications.Brand" class="form-control" id="Product_Specifications_Brand" />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label for="Product_Specifications_Size">Size</label>
+                    <input asp-for="Product.Specifications.Size" class="form-control" id="Product_Specifications_Size" />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label for="Product_Specifications_Unit">Unit</label>
+                    <input asp-for="Product.Specifications.Unit" class="form-control" id="Product_Specifications_Unit" />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label for="Product_Specifications_Origin">Origin</label>
+                    <input asp-for="Product.Specifications.Origin" class="form-control" id="Product_Specifications_Origin" />
+                </div>
+            </div>
+            <hr />
+            <h5 class="mb-3">Supplier</h5>
+            <div class="row mb-2">
+                <div class="col-md-6 mb-2">
+                    <label for="Product_Supplier_SupplierId">Supplier ID</label>
+                    <input asp-for="Product.Supplier.SupplierId" class="form-control" id="Product_Supplier_SupplierId" />
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label for="Product_Supplier_Name">Name</label>
+                    <input asp-for="Product.Supplier.Name" class="form-control" id="Product_Supplier_Name" />
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-md-6 mb-2">
+                    <label for="Product_Supplier_ContactEmail">Contact Email</label>
+                    <input asp-for="Product.Supplier.ContactEmail" class="form-control" id="Product_Supplier_ContactEmail" />
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label for="Product_Supplier_DeliveryDays">Delivery Days</label>
+                    <input asp-for="Product.Supplier.DeliveryDays" class="form-control" type="number" id="Product_Supplier_DeliveryDays" />
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</form>
+
